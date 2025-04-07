@@ -2,12 +2,6 @@ Meta transactions are our way of covering the costs of performing a transaction 
 
 In the Marketplace and in other dApps, a transaction starts with calling the [sendTransaction](https://github.com/decentraland/decentraland-dapps/blob/6b5ad8c26d315865ae8c7bd4c71545576ea0f864/src/modules/wallet/utils/sendTransaction.ts#L48) method, which if the user is not connected to the chain where the transaction needs to be performed, it will call the [sendMetaTransaction](https://github.com/decentraland/decentraland-transactions/blob/a06941f34d0937e190c93eab7dbed63658b18678/src/sendMetaTransaction.ts#L31) method. This method is in charge of sending the transaction to the [transactions-server](https://github.com/decentraland/transactions-server) which will relay the transaction to the blockchain using a Relayer Service.
 
-Meta transactions can fail because of different cases, the two most common being:
-1. The gas is too expensive at the moment, so the transactions-server will deny it.
-2. The transaction will revert, so the transactions-server emulation detects it and denies the transaction.
-
-Whenever a meta transaction fails, a toast will be shown, telling the user to switch networks to perform the transaction in the native chain.
-
 A contract must comply with our [meta-transactions interface](https://github.com/decentraland/wearables-contracts/blob/91e936526b98f0ac045960507730192121be25ef/contracts/commons/NativeMetaTransaction.sol#L29) to be able to use the feature.
 
 ```mermaid
@@ -28,6 +22,12 @@ User->>D: Purchase a wearable
   R-->>T: Returns the transaction information
   T-->>D: Returns the transaction hash
 ```
+
+Meta transactions can fail because of different cases, the two most common being:
+1. The gas is too expensive at the moment, so the transactions-server will deny it.
+2. The transaction will revert, so the transactions-server emulation detects it and denies the transaction.
+
+Whenever a meta transaction fails, a toast will be shown, telling the user to switch networks to perform the transaction in the native chain.
 
 The [sendMetaTransaction](https://github.com/decentraland/decentraland-transactions/blob/a06941f34d0937e190c93eab7dbed63658b18678/src/sendMetaTransaction.ts#L31) we mentioned before uses the [EIP-712](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-712.md) to craft the data that is going to be used in a meta transaction. It does it automatically, specially if the transaction is done using the [sendTransaction](https://github.com/decentraland/decentraland-dapps/blob/6b5ad8c26d315865ae8c7bd4c71545576ea0f864/src/modules/wallet/utils/sendTransaction.ts#L48) method.
 
