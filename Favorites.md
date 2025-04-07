@@ -3,7 +3,6 @@ The favorites feature brings to the Marketplace the capability of marking wearab
 <img src="https://github.com/user-attachments/assets/6a55574f-a867-4dc4-a826-040c605f3084" width="200px">
 <img src="https://github.com/user-attachments/assets/76eebaae-14ba-48d8-98da-c64b5bcf4355" width="400px">
 
-
 Favorited wearables are added to a favorites list, which can contain multiple wearables, letting the users organize them.
 
 ```mermaid
