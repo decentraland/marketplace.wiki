@@ -9,8 +9,9 @@ actor User
 participant D as Decentraland dApp
 participant T as Transactions Server
 participant R as Relayer Service
+
 User->>D: Purchase a wearable
-D->>User: Request signing the transaction data
-User->>D: Transaction data signed
+  D->>User: Request signing the transaction data
+  User-->>D: Transaction data signed
 end	
 ```
