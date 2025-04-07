@@ -12,6 +12,5 @@ participant R as Relayer Service
 
 User->>D: Purchase a wearable
   D->>User: Request signing the transaction data
-  User-->>D: Transaction data signed
-end	
+  User-->>D: Transaction data signed	
 ```
