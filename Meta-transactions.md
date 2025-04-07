@@ -9,8 +9,15 @@ actor User
 participant D as Decentraland dApp
 participant T as Transactions Server
 participant R as Relayer Service
+participant B as Blockchain
 
 User->>D: Purchase a wearable
   D->>User: Request signing the transaction data
-  User-->>D: Transaction data signed	
+  User-->>D: Transaction data signed
+  D->>T: Sends the transaction data
+  T->>R: Relays the signed transaction data
+  R->>B: Executes the transaction
+  B-->>R: Returns the transaction information
+  R-->>T: Returns the transaction information
+  T-->>D: Returns the transaction hash
 ```
