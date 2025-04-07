@@ -9,7 +9,7 @@ Marking a wearable as favorite consists in clicking on the bookmark icon over a 
 <img src="https://github.com/user-attachments/assets/76eebaae-14ba-48d8-98da-c64b5bcf4355" width="400px">
 </p>
 
-Favorited wearables are added to a favorites list, which can contain multiple wearables, letting the users organize them.
+Favorited list can contain multiple wearables, which lets users organized and share them.
 
 ```mermaid
 sequenceDiagram
