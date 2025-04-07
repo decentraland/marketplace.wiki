@@ -5,3 +5,17 @@ The favorites feature brings to the Marketplace the capability of marking wearab
 
 Favorited wearables are added to a favorites list, which can contain multiple wearables, letting the users organize them.
 
+```mermaid
+sequenceDiagram
+actor User
+participant M as Marketplace
+participant MS as Marketplace Server
+
+User->>M: Clicks on the favorites button on a wearable X
+  M->>MS: Get user's favorites lists
+  MS-->>M: Favorites lists
+  M->>User: Choose a list
+  U-->>M: List A
+  M-->>MS: User picked the wearable X
+  MS->>M: Ok
+```
