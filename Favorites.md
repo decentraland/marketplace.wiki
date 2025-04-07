@@ -29,7 +29,7 @@ User->>M: Clicks on the favorites button on a wearable X
   MS->>S: Get user's VP
   S-->>MS: 600 VP
   MS->>G: Does the item exist?
-  G-->>: Yes
+  G-->>MS: Yes
   MS->>FB: Store the user's VP and add favorited item to the list
   MS-->>M: Ok
 ```
