@@ -1,8 +1,8 @@
 The favorites feature brings to the Marketplace the capability of marking wearables as favorites.
 
 <div style="display: flex; align-items: center;">
-<img src="https://github.com/user-attachments/assets/6a55574f-a867-4dc4-a826-040c605f3084" width="100">
-<img src="https://github.com/user-attachments/assets/76eebaae-14ba-48d8-98da-c64b5bcf4355" width="100%">
+<img src="https://github.com/user-attachments/assets/6a55574f-a867-4dc4-a826-040c605f3084" width="100px">
+<img src="https://github.com/user-attachments/assets/76eebaae-14ba-48d8-98da-c64b5bcf4355" width="100px">
 </div>
 
 Favorited wearables are added to a favorites list, which can contain multiple wearables, letting the users organize them.
