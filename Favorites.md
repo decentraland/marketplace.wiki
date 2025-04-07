@@ -16,6 +16,9 @@ sequenceDiagram
 actor User
 participant M as Marketplace
 participant MS as Marketplace Server
+participant S as Snapshot
+participant G as Marketplace Subsquid DB
+participant FB as Favorites DB
 
 User->>M: Clicks on the favorites button on a wearable X
   M->>MS: Get user's favorites lists
@@ -23,7 +26,12 @@ User->>M: Clicks on the favorites button on a wearable X
   M->>User: Choose a list
   User-->>M: List A
   M-->>MS: User picked the wearable X
-  MS->>M: Ok
+  MS->>S: Get user's VP
+  S-->>MS: 600 VP
+  MS->>G: Does the item exist?
+  G-->>: Yes
+  MS->>FB: Store the user's VP and add favorited item to the list
+  MS-->>M: Ok
 ```
 
 # Creating a favorites list
