@@ -24,17 +24,15 @@ User->>D: Purchase a wearable
 
 The [sendMetaTransaction](https://github.com/decentraland/decentraland-transactions/blob/a06941f34d0937e190c93eab7dbed63658b18678/src/sendMetaTransaction.ts#L31) we mentioned before uses the [EIP-712](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-712.md) to craft the data that is going to be used in a meta transaction. It does it automatically, specially if the transaction is done using the [sendTransaction](https://github.com/decentraland/decentraland-dapps/blob/6b5ad8c26d315865ae8c7bd4c71545576ea0f864/src/modules/wallet/utils/sendTransaction.ts#L48) method.
 
-The following section gives a bit more information on how the process works:
+In order to comply with the `EIP-712`, the sendMetaTransaction method requests the user to [sign](https://github.com/decentraland/decentraland-transactions/blob/64949692e35f08ce5311c86257de82c48bd05981/src/sendMetaTransaction.ts#L126) the following data:
 
-We [sign](https://github.com/decentraland/decentraland-transactions/blob/64949692e35f08ce5311c86257de82c48bd05981/src/sendMetaTransaction.ts#L126) the following data:
-
-* `domain`: consist in
+* `domain`: consist in:
 * * `name`: the user readable name of signing domain, i.e. the name of the DApp, Smart Contract or the protocol.
 * * `version`: the current major version of the signing domain. Signatures from different versions are not compatible.
 * * `verifyingContract`: the address of the contract that will verify the signature. The user-agent may do contract specific phishing prevention.
 * * `salt`: We use the chainId here as it is not a required parameter. This allow allow us sending meta transactions by staying in different EMV networks giving a better UX to users.
 
-* `message`: consist in
+* `message`: consist in:
 * * `from`: signer of the meta transaction.
 * * `nonce`: nonce of the signer in the recipient contract.
 * * `data`: same as if you are sending a normal transaction.
