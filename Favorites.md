@@ -11,6 +11,8 @@ Marking a wearable as favorite consists in clicking on the bookmark icon over a 
 
 Favorited list can contain multiple wearables, which lets users organized and share them.
 
+Once a user chooses a list where to store the favorited item, the Marketplace Server will handle its storage. The server first checks if the item exists in the blockchain and then asks the Snapshots server, the server that is used to compute the user's VP on the DAO sites, for the user VP and inserts or updates it in its database before inserting the favorited item in the chosen list. This last step is important, as it prevents inexistent items from being favorited and it stores the user's VP which will be later used to compute the total number of favorites an item has.
+
 ```mermaid
 sequenceDiagram
 actor User
@@ -32,6 +34,29 @@ User->>M: Clicks on the favorites button on a wearable X
   G-->>MS: Yes
   MS->>FB: Store the user's VP and add favorited item to the list
   MS-->>M: Ok
+```
+
+# Fetching items with favorites
+
+When fetching items from the marketplace server, the service will include alongside the items' information, the amount of "picks" or favorites that were done to the item. In order to prevent the system from being abused, the server will only count the favorites of users with enough VP. E.g: A wearable X was favorited by 5 users, 4 users go above the VP threshold and 1 doesn't, the item will be returned to the Marketplace with 4 favorites.
+
+In order to show the users a count that reflects what they've favorited, when sending a signed request to the marketplace-server, the server will respond with a count including the favorite the user has, even if the user hasn't reached the VP threshold.
+
+```mermaid
+sequenceDiagram
+actor User
+participant M as Marketplace
+participant MS as Marketplace Server
+participant G as Marketplace Subsquid DB
+participant FB as Favorites DB
+
+M->>MS: Get items
+  MS->>G: Get blockchain items
+  G-->>MS: Blockchain items
+  MS->>FB: Get favorites for the items taking into consideration the VP threshold
+  FB-->>MS: Favorites count
+  MS->>MS: Enhance the items with favorites
+  MS-->>M: Enhanced items
 ```
 
 # Creating a favorites list
