@@ -66,6 +66,7 @@ Once a rental period ends, the land **will keep being on the control of the tena
 sequenceDiagram
 actor User
 participant M as Marketplace
+participant MS as Marketplace Server
 participant LC as Lands Contract
 participant RC as Rentals Contract
 
@@ -76,6 +77,12 @@ User->>M: Claim land back
   RC->>LC: Change ownership to the real owner
   LC-->>RC: Ok
   RC-->M: Ok
+  loop Every 5 seconds
+    M->>MS: Has the ownership changed?
+    alt is Yes
+      MS-->>M: Yes, exit loop
+    else is No
+      MS->>M: No, continue asking
 ```
 
 # Editing or removing a listing
