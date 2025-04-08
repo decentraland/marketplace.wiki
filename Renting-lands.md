@@ -4,7 +4,7 @@ The land renting feature allows users which hold land to put their land or estat
 Listing a land for rent is off-chain based. All listings are stored in a database through the [signatures-server](https://github.com/decentraland/signatures-server).
 
 <p align="center">
-<img src="https://github.com/user-attachments/assets/623630f5-f2dd-4523-aed7-d13f489e4267" width="400px">
+<img src="https://github.com/user-attachments/assets/623630f5-f2dd-4523-aed7-d13f489e4267" width="350px">
 </p>
 
 There are two steps to list a land for rent rent, which one will be done only once.
@@ -81,3 +81,6 @@ User->>M: Claim land back
 # Editing or removing a listing
 Editing or removing a listing implies making a contract call which increases a nonce on chain, associated with the rented land. This will void any listings previously listed due to the contract checking the value of the nonce to be lower than the one in its state for each asset.
 
+<p align="center">
+<img src="https://github.com/user-attachments/assets/77a78571-216c-424f-976c-1ea489e6687a" width="350px">
+</p>
