@@ -75,7 +75,8 @@ participant M as Marketplace
 participant MS as Marketplace Server
 participant FD as Favorites DB
 
-M->>MS: Create list
+User->>M: Create list
+  M->>MS: Create list
   MS->>FD: Store new list
   FD-->>MS: New list stored
   MS-->>M: List created
@@ -97,7 +98,8 @@ participant M as Marketplace
 participant MS as Marketplace Server
 participant FD as Favorites DB
 
-M->>MS: Delete list
+User->>M: Delete list
+  M->>MS: Delete list
   MS->>FD: Delete list
   FD-->>MS: List deleted
   MS-->>M: List deleted
@@ -105,3 +107,27 @@ M->>MS: Delete list
 
 
 # Editing a favorites list
+
+# Browsing lists
+Users are able to browse all the list they own by requesting them to the marketplace-server.
+
+To provide users with a better experience, some of the wearables of each list will be fetched to show them in the preview.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/fd09172d-bbe3-41e2-a176-8855b0a853ec" width="400px">
+</p>
+
+Sequence diagram:
+
+```mermaid
+sequenceDiagram
+actor User
+participant M as Marketplace
+participant MS as Marketplace Server
+
+User->>M: View lists
+  M->>MS: Get lists
+  MS-->>M: Lists
+  M->>MS: Get items for the list preview
+  MS-->>M: Items
+```
