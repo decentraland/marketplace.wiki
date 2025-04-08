@@ -66,6 +66,7 @@ The feature allows users to create lists of favorited items. These lists are cre
 <img src="https://github.com/user-attachments/assets/f43ccae2-7b16-4389-b26c-62464592d46b" width="400px">
 </p>
 
+Sequence diagram:
 
 ```mermaid
 sequenceDiagram
@@ -81,5 +82,26 @@ M->>MS: Create list
 ```
 
 # Removing a favorites list
+Deleting a favorites list will remove the user's list and unfavorite all items that are only stored in the deleted list.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/c7f7d878-f9f5-4201-a857-e8e7f11c6064" width="400px">
+</p>
+
+Sequence diagram:
+
+```mermaid
+sequenceDiagram
+actor User
+participant M as Marketplace
+participant MS as Marketplace Server
+participant FD as Favorites DB
+
+M->>MS: Delete list
+  MS->>FD: Delete list
+  FD-->>MS: List deleted
+  MS-->>M: List deleted
+```
+
 
 # Editing a favorites list
