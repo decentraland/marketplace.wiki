@@ -114,7 +114,7 @@ Users are able to browse all the list they own by requesting them to the marketp
 To provide users with a better experience, some of the wearables of each list will be fetched to show them in the preview.
 
 <p align="center">
-<img src="https://github.com/user-attachments/assets/fd09172d-bbe3-41e2-a176-8855b0a853ec" width="400px">
+<img src="https://github.com/user-attachments/assets/fd09172d-bbe3-41e2-a176-8855b0a853ec" width="700px">
 </p>
 
 Sequence diagram:
