@@ -11,5 +11,5 @@ To rent a land there are two steps, which one will be done only once.
 Browsing lands for rent is done through the [marketplace-server](https://github.com/decentraland/marketplace-server) by communicating with the  signatures-server which contains not only information about the listing but also information about the lands itself. As the information about the lands is in the graphs and the information about the listings is in a database (that is, two different sources), we're obligated to store the information required to satisfy the land filters in the singatures-server.
 
 <p align="center">
-<img src="https://github.com/user-attachments/assets/96c90200-e8b9-4bc3-b9d0-eada640f6b45" width="400px">
+<img src="https://github.com/user-attachments/assets/96c90200-e8b9-4bc3-b9d0-eada640f6b45" width="700px">
 </p>
