@@ -55,9 +55,42 @@ The land renting process, as most of the actions that use the blockchain in the 
 1. Allows the Rentals contract to operate MANA on your behalf, to deduct the MANA you're paying to rent the land.
 2. Executes the listing in the blockchain, allowing the user to operate it.
 
+<p align="center">
+<img src="https://github.com/user-attachments/assets/03c95476-d97d-4bfd-8597-476bae13d481" width="700px">
+</p>
+
 Once the transaction to perform the rent is sent, two things will happen depending on if the owner of the land has or not the land on their possession. If the owner has the land on their possession, the Rentals contract will change the ownership of the land to itself and then give operator rights to the tenant. If the rental contract is on possession of the land, due to a previous rental, the process will be the same, with the difference of the change of ownership of the land.
 
 > The owner of the land will be set as the Rentals contract in the blockchain which will result in the graphs showing the Rentals contract as the owner.
+
+
+```mermaid
+sequenceDiagram
+actor User
+participant M as Marketplace
+participant MS as Marketplace Server
+participant SS as Signatures Server
+participant LC as Lands Contract
+participant RC as Rentals Contract
+
+User->>M: Rent land
+  M->>SS: Get listing data
+  SS-->>M: Listing data
+  M->>User: Accept land rental
+  User-->>M: Signed transaction
+  M->>RC: Execute rental
+  RC->>LC: Change ownership to the Rentals Contract
+  LC-->>RC: Ok
+  RC-->M: Ok
+  loop Every 5 seconds
+    M->>SS: Refresh rental status
+    alt Has changed
+      MS-->>M: Yes, exit loop
+    else Has not changed
+      MS-->>M: No, continue asking
+    end
+  end
+```
 
 # Repossessing a rented land
 Once a rental period ends, the land **will keep being on the control of the tenant until the lessor reclaims the land back**. This is an important detail, as the user won't be able to transfer or operate the land until they reclaim it.
@@ -79,9 +112,9 @@ User->>M: Claim land back
   RC-->M: Ok
   loop Every 5 seconds
     M->>MS: Has the ownership changed?
-    alt is Yes
+    alt Has changed
       MS-->>M: Yes, exit loop
-    else is No
+    else Has not changed
       MS-->>M: No, continue asking
     end
   end
@@ -93,3 +126,26 @@ Editing or removing a listing implies making a contract call which increases a n
 <p align="center">
 <img src="https://github.com/user-attachments/assets/77a78571-216c-424f-976c-1ea489e6687a" width="350px">
 </p>
+
+
+```mermaid
+sequenceDiagram
+actor User
+participant M as Marketplace
+participant MS as Marketplace Server
+participant SS as Signatures Server
+participant RC as Rentals Contract
+
+User->>M: Remove listing
+  M->>User: Accept listing removal
+  User-->>M: Signed transaction
+  M->>RC: Increase asset nonce
+  RC-->M: Ok
+  loop Every 5 seconds
+    M->>SS: Refresh rental status
+    alt Has changed
+      MS-->>M: Yes, exit loop
+    else Has not changed
+      MS-->>M: No, continue asking
+    end
+  end
