@@ -20,7 +20,7 @@ participant M as Marketplace
 participant MS as Marketplace Server
 participant S as Snapshot
 participant G as Marketplace Subsquid DB
-participant FB as Favorites DB
+participant FD as Favorites DB
 
 User->>M: Clicks on the favorites button on a wearable X
   M->>MS: Get user's favorites lists
@@ -32,7 +32,7 @@ User->>M: Clicks on the favorites button on a wearable X
   S-->>MS: 600 VP
   MS->>G: Does the item exist?
   G-->>MS: Yes
-  MS->>FB: Store the user's VP and add favorited item to the list
+  MS->>FD: Store the user's VP and add favorited item to the list
   MS-->>M: Ok
 ```
 
@@ -60,6 +60,25 @@ M->>MS: Get items
 ```
 
 # Creating a favorites list
+The feature allows users to create lists of favorited items. These lists are created with a name, a description and a privacy setting, which can be either public or private. Public lists can be shared so other users can see them.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/f43ccae2-7b16-4389-b26c-62464592d46b" width="400px">
+</p>
+
+
+```mermaid
+sequenceDiagram
+actor User
+participant M as Marketplace
+participant MS as Marketplace Server
+participant FD as Favorites DB
+
+M->>MS: Create list
+  MS->>FD: Store new list
+  FD-->>MS: New list stored
+  MS-->>M: List created
+```
 
 # Removing a favorites list
 
