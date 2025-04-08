@@ -83,6 +83,8 @@ User->>M: Claim land back
       MS-->>M: Yes, exit loop
     else is No
       MS->>M: No, continue asking
+    end
+  end
 ```
 
 # Editing or removing a listing
