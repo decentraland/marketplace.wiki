@@ -82,7 +82,7 @@ User->>M: Claim land back
     alt is Yes
       MS-->>M: Yes, exit loop
     else is No
-      MS->>M: No, continue asking
+      MS-->>M: No, continue asking
     end
   end
 ```
